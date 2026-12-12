@@ -1,0 +1,19 @@
+B255 construction: old=7112 inserted=445
+Graph and CNF rebuilt byte for byte.
+K4-FREE n=255 m=7557 triangles=31880
+checked books=6540
+checked odd sums=7449 correction=1276108054880
+checked CNF clauses=63760 sum_d=3824691945072 twice_sum_w=5100799999952
+signed cover: 112 edge classes and 448 triangle classes, 64 copies each
+deleted vertices=1 absent old edges=56 zero signs=56 checked fee=39177636776
+tensor 0 corrections=162792 blocks=8 largest=300 max residual=15822326703 < 536870912000
+tensor 1 corrections=163367 blocks=8 largest=300 max residual=16874313893 < 536870912000
+tensor 8 corrections=152880 blocks=8 largest=336 max residual=29740318311 < 536870912000
+tensor 16 corrections=0 blocks=8 largest=294 max residual=15258456576 < 536870912000
+tensor 17 corrections=163272 blocks=8 largest=306 max residual=16790032493 < 536870912000
+tensor 24 corrections=163464 blocks=8 largest=294 max residual=15026901841 < 536870912000
+all 64 changes of variables checked
+projection multiplier=5334547 constant charge/edge=276559 rounding/edge=7557
+max absolute integer residual row=1222772155121 < 14495514624000 = 24000 * 24576^2
+positive eigenvalue lower bound (13272742468879)/603979776
+s UNSATISFIABLE (integer quadratic refutation)

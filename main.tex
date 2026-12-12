@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.55in,textheight=9.45in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{trunc}}
+\newcommand{\T}{^{\top}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Fe}{F_e(3,3;4)}
+\newcommand{\B}{\mathcal B}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A 255-vertex edge Folkman graph\\[3pt]
+for triangles\par}
+\vspace{10pt}
+{\small Zhonghan Wang (project maintainer) \quad 12 December 2026}
+\end{center}
+\begin{abstract}
+We construct a $K_4$-free graph on 255 vertices in which every two-colouring
+of the edges contains a monochromatic triangle. We insert matchings into
+eight parts indexed by $\F_8$ and delete one vertex. To certify the resulting
+graph, we put zeros on the missing edges of a translation cover. Every
+old triangle still has a sign as its edge sum in a putative avoiding
+colouring. Parseval's identity then couples 64 quadratic forms through
+a single auxiliary vector. A tensor certificate and an integer
+positive-definiteness test refute the full edge-colouring formula.
+\end{abstract}
+\noindent{\small\textit{Mathematics Subject Classifications:} 05C55, 05D10}
+
+\section{The bound}
+Write $G\to(3,3)^e$ if every red--blue colouring of $E(G)$ gives a
+monochromatic triangle. The edge Folkman number $\Fe$ is the minimum
+order of a finite simple $K_4$-free graph with this property.
+
+\begin{theorem}\label{thm}
+The graph $\B$ of Section~\ref{construction} is $K_4$-free and
+$\B\to(3,3)^e$. In particular, $\Fe\le 255$.
+\end{theorem}
+
+Lange, Radziszowski and Xu~\cite{lrx} proved the bound 786 by adding
+a vertex to a circulant of order 785 and using a semidefinite relaxation
+of a maximum cut problem. In December 2026, Dhir~\cite{dhir}
+reported 271. He deleted the vertices of a $K_{8,8}$ and one further
+vertex from a determinant graph of order 288 over the Galois ring
+$\mathrm{GR}(4,3)$. His certificate assigns individual weights to triangles.
+Version 3 of his paper reports a Lean verification of the same bound.
+
+Dhir's construction suggested our coordinates, and his weighted
+triangle identity is the starting point of our proof. Our bound is 16 below his. We start with eight parts of size 32,
+insert matchings within parts and delete one vertex. Each new edge contributes eight triangles before deletion. The old edges serve
+a second purpose. Their translation orbits give a way to constrain
+a colouring globally even after the deletion has broken the symmetry.
+
+The proof is computer-assisted. The accompanying data specify integer
+coefficients. We give the identities that they must satisfy and the
+finite tests for them. The verification uses no numerical optimisation
+and places no symmetry condition on the colouring.
+
+\section{Switching over the field of eight elements}\label{construction}
+Put $F=\F_2[z]/(z^3+z+1)$. Encode $a_0+a_1z+a_2z^2$ by
+$a_0+2a_1+4a_2$, and put $\pi(a)=(a_1,a_2)$, encoded by $a_1+2a_2$.
+Both additions are bitwise exclusive-or. The square root of $a$ is $a^4$.
+
+Start with the 256 triples $(s,u,a)\in F\times F\times\F_2^2$.
+The part of a triple is $s$. For $s\ne t$ join $(s,u,a)$ and $(t,v,b)$
+precisely when
+\begin{equation}\label{old}
+ a+b=\pi\left(\frac{u+v}{s+t}+\sqrt{\frac{s}{s+t}}\right).
+\end{equation}
+These are the \emph{old} edges. Interchanging $s,t$ changes the
+square root by $1\in\ker\pi$, so the rule is symmetric.
+For every $d\in D_s$ insert the matching
+$(s,u,a)\sim(s,u+d,a)$, with the following choices.
+\begin{center}
+\begin{tabular}{@{}c*{8}{c}@{}}
+\toprule
+$s$&0&1&2&3&4&5&6&7\\
+\midrule
+$D_s$&$1,3,5$&$3,5,7$&$1,2,5,6$&$2,4,5$&$1,2,4,7$&$4,6,7$&$1,3,4,6$&$2,3,6,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Delete $(0,0,0)$ to obtain $\B$. A surviving triple has label $32s+4u+a-1$.
+
+\begin{lemma}\label{graph}
+The graph $\B$ has $7\,557$ edges and $31\,880$ triangles, and contains no $K_4$.
+\end{lemma}
+\begin{proof}
+Each vertex has eight old neighbours in each other part, giving
+$256\cdot56/2=7\,168$ old edges. There are $28\cdot16=448$ inserted
+edges. The deletion removes 56 old and three inserted edges.
+
+Here is why the matching choices work. Each $D_s$ is sum-free, and for
+each $s\ne t$ exactly one of $D_s,D_t$ contains $s+t$, by the table.
+Thus no triangle lies within a part. For the ends of an inserted edge
+of difference $d$, a common neighbour in part $t\ne s$ requires
+$\pi(d/(s+t))=0$. This forces $t=s+d$, where the two ends have the
+same eight old neighbours. Two of these neighbours could be adjacent
+only by an inserted edge of difference $s+t$ in part $t$, by the same
+argument with the parts reversed. That matching is absent. Thus no
+four-clique can use an inserted edge.
+
+For completeness the finite check covers all edges, including the
+old ones. For each edge $i<j$, enumerate $k>j$ adjacent to both ends.
+Count one triangle for each such $k$ and test every $l>k$ for adjacency
+to all of $i,j,k$. This counts each triangle once and would encounter
+every four-clique in increasing order. The counts are $31\,880$ and
+zero, respectively (\texttt{check.cpp}).
+\end{proof}
+
+\section{A quadratic form from local constraints}\label{local}
+Put $m=7\,557$. Suppose that $x\in\{-1,1\}^m$ gives a colouring of
+$\B$ without a monochromatic triangle. Edges are in lexicographic order.
+For each triangle with edges $i,j,k$, the two clauses
+\[
+ (X_i\vee X_j\vee X_k),\qquad
+ (\neg X_i\vee\neg X_j\vee\neg X_k)
+\]
+express the condition that the signs are not all equal, with $+1$
+representing true. These are all $63\,760$ clauses of the supplied CNF.
+Our goal is to construct a positive definite matrix whose quadratic
+form is nonpositive at $x$.
+
+\paragraph{Triangles.}
+For each triangle $T$ we have $(x_i+x_j+x_k)^2=1$, hence
+$x_ix_j+x_jx_k+x_kx_i=-1$. Following Dhir~\cite[Lemma 3]{dhir},
+start with diagonal entries $d_e$ and add $w_T$ in both positions of
+each off-diagonal pair of edges of $T$. The value at $x$ is
+$\sum_e d_e-2\sum_T w_T$. The weights may have either sign.
+
+\paragraph{Pairs of pages.}
+For two triangles $uvz,uvw$ sharing the edge $uv$, write
+$q_z=x_{uz}+x_{vz}$ and similarly for $q_w$. Both belong to
+$\{0,-2x_{uv}\}$. Hence subtracting $2bq_zq_w$ for $b>0$ can only
+decrease the value. Each of the $6\,540$ records subtracts $b$ from
+four pairs of symmetric entries.
+
+\paragraph{Odd sums.}
+In an odd list of signed edge indices let $f_e$ be the number of
+positive occurrences of $e$ minus the number of negative ones. Then
+$f\T x$ is odd. For weight $v>0$, subtract $vf_ef_g$ from entry
+$(e,g)$ for every $e\ne g$. The change in value is
+\[
+ v\left(\sum_e f_e^2-(f\T x)^2\right)\le v\left(\sum_e f_e^2-1\right).
+\]
+This accounts for repetitions and cancellations. For example, odd lists
+arise by taking an odd multiple of a spine sign and adding the two
+other signs on each of several pages.
+
+Call the resulting symmetric matrix $M_0$. Summing the charges on the
+$7\,449$ odd lists gives $C$. Direct summation in \texttt{check.cpp} gives
+\begin{equation}\label{budget}
+\begin{aligned}
+x\T M_0x &\le \sum_e d_e-2\sum_T w_T+C\\
+ &=3\,824\,691\,945\,072-5\,100\,799\,999\,952+1\,276\,108\,054\,880=0.
+\end{aligned}
+\end{equation}
+\section{Keeping the full translation cover}\label{cover}
+Our correction to $M_0$ uses old edges and a scalar diagonal term.
+Return to the 256 vertices and their old edges.
+Number the unordered pairs of parts lexicographically from zero by
+$p(s,t)$. Give an edge of~\eqref{old} the class
+\[
+ i=4p(s,t)+\pi(c),\qquad c=(u+v)/(s+t).
+\]
+There are 112 classes. Let $H=\F_2^6$ act by
+\[
+ (s,u,a)\longmapsto(s,u+A+bs,a+d),
+ \qquad h=A+8b+16d
+\]
+where $A\in F$, $b\in\F_2$, $d\in\F_2^2$ and the expression for $h$
+uses integer encodings. Write $\oplus$ for addition in $H$.
+This action changes $c$ by $b$, preserving the class and adjacency.
+Fixing both ends forces $b(s+t)=0$ and then $b=A=d=0$.
+For fixed parts and $\pi(c)$ there are two choices of $c$, eight of
+$u$ and four of $a$. Thus each class is one free orbit of size 64.
+Use the lexicographically first edge with even encoding of $c$ as origin.
+
+Write $x_i(h)$ for the sign at translate $h$ of origin $i$, using zero
+when that edge was deleted. No inserted edge occurs here. Form 560
+functions $f_r$ on $H$. The first 112 are $x_i$ themselves. Each
+remaining row is a translated triangle sum
+\[
+ f_r(h)=\sum_{\ell=1}^3 x_{i_\ell}(h\oplus h_\ell),
+ \qquad i_1<i_2<i_3,\quad h_1=0 .
+\]
+Indeed, sort the edges of each old triangle by class and add the first
+offset to all three. Direct enumeration gives 448 distinct rows, each
+with all 64 translates, covering the $28\,672$ old triangles.
+Order these rows lexicographically by the signed triples
+$(\chi_8(h_\ell)(i_\ell+1))_{\ell=1}^3$.
+An intact triangle has sum $\pm1$ by hypothesis. A triangle through
+the deleted vertex has just one surviving edge, so its sum is also
+$\pm1$. Thus $t_r=\sum_h f_r(h)^2$ is 64 for every triangle row.
+Each class meeting part 0 loses two edges, one per lift of $\pi(c)$.
+Thus $t_r=62$ on the first 28 edge rows and 64 on the other 84.
+
+For $j\in H$ let $\chi_j(h)=(-1)^{j\cdot h}$, using the binary dot
+product, and put $y^j_i=64^{-1}\sum_h\chi_j(h)x_i(h)$.
+Let $S_j$ have the identity in its first 112 rows and entries
+$\chi_j(h_\ell)$ in columns $i_\ell$ of each triangle row, zero elsewhere.
+Translation multiplies the Fourier coefficient by the corresponding
+character, so the coefficient of $f_r$ at $j$ is $(S_jy^j)_r$.
+Parseval gives
+\begin{equation}\label{parseval}
+ 64\sum_{j\in H} ((S_jy^j)_r)^2=t_r\qquad (0\le r<560).
+\end{equation}
+
+\section{A tensor certificate}\label{tensor}
+Use the integer matrices in \texttt{B255.tensor.gz} without rescaling.
+There is one symmetric matrix $A_r$ of order 21 per row, one symmetric
+matrix $J_j$ of order 112 per frequency (some recovered by signed permutations),
+and a $112\times21$ matrix $U$ with $U\T U=48I$. Set
+$\rho=39\,177\,636\,776$. We require
+\begin{align}
+ \sum_r t_r A_r &\preceq \rho I, \label{fee}\\
+ P_j(a,v)&:=\sum_r(a\T A_r a)((S_jv)_r)^2+
+       \norm{a}^2v\T J_jv\ \ge 0. \label{mode}
+\end{align}
+Here $\preceq$ denotes the positive semidefinite order. In~\eqref{mode}
+take $a\in\R^{21}$ and $v\in\R^{112}$ arbitrary except at $j=8$,
+where we require $a$ and $U\T v$ to be linearly dependent.
+Character 8 reads the bit $b$ that changes $c$ by 1.
+The matrices $A_r$ need not be positive. Their weighted sum controls
+the cost of using different quadratic forms at different frequencies.
+
+\newpage
+\begin{lemma}\label{global}
+Under \eqref{fee} and \eqref{mode}, any avoiding colouring satisfies
+$\sum_j(y^j)\T J_j y^j\ge-\rho/64$.
+\end{lemma}
+\begin{proof}
+Choose $a=U\T y^8$ if this is nonzero. Otherwise take any nonzero
+$a$, since the zero vector is dependent with every $a$. Use this
+\emph{same} $a$ in all 64 inequalities with $v=y^j$. By~\eqref{parseval},
+\[
+ 0\le\sum_j P_j(a,y^j)
+ =\frac{1}{64}a\T\Big(\sum_r t_r A_r\Big)a
+   +\norm{a}^2\sum_j(y^j)\T J_j y^j .
+\]
+Apply~\eqref{fee} and divide by $\norm{a}^2$.
+\end{proof}
+
+\paragraph{Verifying the frequency inequalities.}
+For each representative $j\in\{0,1,8,16,17,24\}$ the data give a square
+matrix $V$ of order 112 with $V\T V=4I$. Write $v=Vw/2$, $X=S_jV$
+and $R=V\T U$. With $X_r$ denoting row $r$, the matrix
+\[
+ G=\sum_r A_r\otimes(X_r\T X_r)+I_{21}\otimes(V\T J_jV)
+\]
+has value $4P_j(a,v)$ on $a\otimes w$. This representation leaves
+freedom to change the matrix away from the tensors under consideration.
+
+First, only at $j=8$, add to entry $((i,p),(k,z))$ the quantity
+\[
+ \frac{25q}{8}\big(\delta_{ik}(RR\T)_{pz}-R_{pk}R_{zi}\big),
+ \qquad q=10^8 .
+\]
+Its contribution is $25q/8$ times
+$\norm{a}^2\norm{R\T w}^2-(a\T R\T w)^2$, which vanishes since
+$R\T w=2U\T v$ on this change of variables and the required vectors
+are dependent. Second, for every record $(i,p,k,z,c)$ add $4c$ at
+$((i,p),(k,z))$ and subtract $4c$ at $((i,z),(k,p))$, making both
+changes also in the transposed positions. Their net contribution is
+$8c(a_iw_p a_kw_z-a_iw_z a_kw_p)=0$.
+
+The corrected matrices have order $2\,352$. Joining indices with a
+nonzero off-diagonal entry splits each matrix into eight blocks.
+Section~\ref{integer} checks positivity block by block.
+To pass from a representative $j$ to $h$, the checker verifies signed
+permutation matrices $P,Q$ and a row permutation $\sigma$ satisfying
+\[
+ (S_j P)_{\sigma(r),*}=\pm(S_h)_{r,*},\qquad
+ Q\T A_{\sigma(r)}Q=A_r,\qquad J_h=P\T J_j P .
+\]
+Thus $P_h(a,v)=P_j(Qa,Pv)$. The sign may vary by row because the
+row value is squared. Frequency 8 is checked directly and cannot
+represent another frequency. The permutations act on the inequalities,
+without identifying any two colouring variables.
+
+\section{Integer verification and conclusion}\label{integer}
+For a symmetric integer matrix $N$ of order $b$ and divisor $d>0$ put
+$T_d(N)=\tr(N/d)-bI$, truncating entrywise towards zero.
+Every row of the rounding error has absolute sum less than $b$, so
+$T_d(N)\preceq N/d$. For any integer test matrix $M$ we generate a
+lower triangular integer $L$ and check
+\begin{equation}\label{test}
+ E=s^2(M-hI)-LL\T,\qquad \max_i\sum_k |E_{ik}|<hs^2 .
+\end{equation}
+Indeed $hs^2 I+E$ is positive definite by strict diagonal dominance,
+and adding $LL\T$ proves $M\succ0$. The checker rounds each off-diagonal
+Cholesky quotient to the nearest integer, with ties away from zero,
+and takes the floor of each diagonal square root.
+
+For \eqref{fee} test $T_{10000}(\rho I-\sum_r t_r A_r)$ with
+$(h,s)=(100,16\,384)$. The maximum is
+$8\,383\,776<26\,843\,545\,600$. For each corrected block $N$ test $T_{40}(N)$
+with $(h,s)=(2\,000,16\,384)$. All tests pass. The table gives the maxima over the eight blocks
+against the threshold $536\,870\,912\,000$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$j$&Corrections&Largest order&Maximum absolute row sum\\
+\midrule
+0  &162792&300&$15\,822\,326\,703$\\
+1  &163367&300&$16\,874\,313\,893$\\
+8  &152880&336&$29\,740\,318\,311$\\
+16 &0     &294&$15\,258\,456\,576$\\
+17 &163272&306&$16\,790\,032\,493$\\
+24 &163464&294&$15\,026\,901\,841$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+By Lemma~\ref{graph} it remains to rule out $x$. Define $D$ on
+surviving old edge pairs $e=(i,u)$, $f=(k,v)$ in orbit coordinates by
+\[
+ D_{ef}=\sum_{j\in H}\chi_j(u\oplus v)(J_j)_{ik},
+\]
+and set all other entries to zero. Expanding the Fourier coefficients
+and applying Lemma~\ref{global} yields
+\[
+ x\T D x=64^2\sum_j (y^j)\T J_j y^j\ge -64\rho .
+\]
+Take $c=5\,334\,547$ and $\lambda=\lceil c\rho/(mq)\rceil=276\,559$.
+Since $x\T x=m$, equation~\eqref{budget} gives
+\[
+ M_* = M_0-\frac{cD}{64q}-\lambda I,\qquad
+ x\T M_* x\le c\rho/q-m\lambda\le0 .
+\]
+The matrix actually checked is
+\[
+ M=M_0-\tr\left(\frac{cD}{64q}\right)-(\lambda+m)I\preceq M_* ,
+\]
+by the same absolute row error bound. Test~\eqref{test} gives
+\[
+ 1\,222\,772\,155\,121 < 14\,495\,514\,624\,000
+       =24\,000\cdot24\,576^2 .
+\]
+Thus $0<x\T Mx\le x\T M_*x\le0$, a contradiction.
+\end{proof}
+
+\paragraph{Reproduction.}
+Run \texttt{./verify.sh B255} from the package root with a POSIX shell,
+\texttt{gzip}, \texttt{cmp}, \texttt{mktemp} and a C++17 compiler such
+as GCC or Clang with 128-bit integer support. The script regenerates the graph
+and CNF, compares both byte for byte, and checks the supplied integers.
+The file \texttt{README.md} specifies the ordering of all data.
+The final UNSAT verdict certifies the algebraic contradiction above.
+
+\paragraph{Contributions.} AI systems assisted with proof development, implementation and testing. Codex drafted this manuscript. The computational evidence accompanies this preprint. It has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{dhir}
+S. Dhir.
+The edge Folkman number $F_e(3,3;4)$ is at most 271.
+Preprint.\\
+Version 2, \url{doi:10.5281/zenodo.24985150}.\\
+Version 3, \url{doi:10.5281/zenodo.25112192}.
+
+\bibitem{lrx}
+A. Lange, S. Radziszowski and X. Xu.
+Use of MAX-CUT for Ramsey arrowing of triangles.
+\emph{J. Combin. Math. Combin. Comput.} \textbf{88} (2014), 61--71.
+\url{arXiv:1207.3750}.
+\end{thebibliography}
+\end{document}
