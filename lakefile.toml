@@ -1,0 +1,1407 @@
+name = "folkman255"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "4ff82958b7858075a295783dd7afde928a214438"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Group0"
+roots = ["Basic", "BasisData", "CoverTables", "Data", "Entries", "FeeTable", "Grouping", "Lit", "PermData"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+
+[[lean_lib]]
+name = "Group1"
+roots = ["RouteData", "Tables", "VWord"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group0"]
+
+[[lean_lib]]
+name = "Group2"
+roots = ["Codec", "CodecOuter", "Graph", "Local", "RouteCodec", "Rule"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group1"]
+
+[[lean_lib]]
+name = "Group3"
+roots = ["CertifiedGraph", "Chunk0", "Chunk1056", "Chunk1152", "Chunk1248", "Chunk1344", "Chunk1440", "Chunk1536", "Chunk1632"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group2"]
+
+[[lean_lib]]
+name = "Group4"
+roots = ["Chunk1728", "Chunk1824", "Chunk192", "Chunk1920", "Chunk2016", "Chunk2112", "Chunk2208", "Chunk2304", "Chunk2400"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group3"]
+
+[[lean_lib]]
+name = "Group5"
+roots = ["Chunk2496", "Chunk2592", "Chunk2688", "Chunk2784", "Chunk288", "Chunk2880", "Chunk2976", "Chunk3072", "Chunk3168"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group4"]
+
+[[lean_lib]]
+name = "Group6"
+roots = ["Chunk3264", "Chunk3360", "Chunk3456", "Chunk3552", "Chunk3648", "Chunk3744", "Chunk384", "Chunk3840", "Chunk3936"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group5"]
+
+[[lean_lib]]
+name = "Group7"
+roots = ["Chunk4032", "Chunk4128", "Chunk4224", "Chunk4320", "Chunk4416", "Chunk4512", "Chunk4608", "Chunk4704", "Chunk480"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group6"]
+
+[[lean_lib]]
+name = "Group8"
+roots = ["Chunk4800", "Chunk4896", "Chunk4992", "Chunk5088", "Chunk5184", "Chunk5280", "Chunk5376", "Chunk5472", "Chunk5568"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group7"]
+
+[[lean_lib]]
+name = "Group9"
+roots = ["Chunk5664", "Chunk576", "Chunk5760", "Chunk5856", "Chunk5952", "Chunk6048", "Chunk6144", "Chunk6240", "Chunk6336"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group8"]
+
+[[lean_lib]]
+name = "Group10"
+roots = ["Chunk6432", "Chunk6528", "Chunk6624", "Chunk672", "Chunk6720", "Chunk6816", "Chunk6912", "Chunk7008", "Chunk7104"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group9"]
+
+[[lean_lib]]
+name = "Group11"
+roots = ["Chunk7200", "Chunk7296", "Chunk7392", "Chunk7488", "Chunk768", "Chunk864", "Chunk96", "Chunk960", "CodecLine"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group10"]
+
+[[lean_lib]]
+name = "Group12"
+roots = ["Coeff0", "Coeff1", "Coeff10", "Coeff11", "Coeff12", "Coeff13", "Coeff14", "Coeff15", "Coeff16"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group11"]
+
+[[lean_lib]]
+name = "Group13"
+roots = ["Coeff17", "Coeff18", "Coeff19", "Coeff2", "Coeff20", "Coeff21", "Coeff22", "Coeff23", "Coeff24"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group12"]
+
+[[lean_lib]]
+name = "Group14"
+roots = ["Coeff25", "Coeff26", "Coeff27", "Coeff28", "Coeff29", "Coeff3", "Coeff30", "Coeff31", "Coeff32"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group13"]
+
+[[lean_lib]]
+name = "Group15"
+roots = ["Coeff33", "Coeff34", "Coeff35", "Coeff36", "Coeff37", "Coeff38", "Coeff39", "Coeff4", "Coeff40"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group14"]
+
+[[lean_lib]]
+name = "Group16"
+roots = ["Coeff41", "Coeff42", "Coeff43", "Coeff44", "Coeff45", "Coeff46", "Coeff47", "Coeff5", "Coeff6"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group15"]
+
+[[lean_lib]]
+name = "Group17"
+roots = ["Coeff7", "Coeff8", "Coeff9", "Construction", "Numeric", "Positive", "Wires"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group16"]
+
+[[lean_lib]]
+name = "Group18"
+roots = ["BlockRaw", "CertifiedRule", "Chunks", "Decode", "FeeCheck", "Fourier", "LineData", "Packing"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group17"]
+
+[[lean_lib]]
+name = "Group19"
+roots = ["Clique", "Mask", "Tape", "Tensor", "VerifiedFee", "VerifiedTables"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group18"]
+
+[[lean_lib]]
+name = "Group20"
+roots = ["Compare", "Concrete", "DTable0", "DTable1", "DTable2", "DTable3", "DTable4", "DTable5", "FastTape"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group19"]
+
+[[lean_lib]]
+name = "Group21"
+roots = ["Gram", "LineInterface", "Pair0n0", "Pair0n10", "Pair0n100", "Pair0n102", "Pair0n104", "Pair0n106", "Pair0n108"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group20"]
+
+[[lean_lib]]
+name = "Group22"
+roots = ["Pair0n110", "Pair0n112", "Pair0n114", "Pair0n116", "Pair0n118", "Pair0n12", "Pair0n120", "Pair0n122", "Pair0n124"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group21"]
+
+[[lean_lib]]
+name = "Group23"
+roots = ["Pair0n126", "Pair0n128", "Pair0n130", "Pair0n132", "Pair0n134", "Pair0n136", "Pair0n138", "Pair0n14", "Pair0n140"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group22"]
+
+[[lean_lib]]
+name = "Group24"
+roots = ["Pair0n142", "Pair0n144", "Pair0n146", "Pair0n148", "Pair0n150", "Pair0n152", "Pair0n154", "Pair0n156", "Pair0n158"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group23"]
+
+[[lean_lib]]
+name = "Group25"
+roots = ["Pair0n16", "Pair0n160", "Pair0n162", "Pair0n164", "Pair0n166", "Pair0n168", "Pair0n170", "Pair0n172", "Pair0n174"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group24"]
+
+[[lean_lib]]
+name = "Group26"
+roots = ["Pair0n176", "Pair0n178", "Pair0n18", "Pair0n180", "Pair0n182", "Pair0n184", "Pair0n186", "Pair0n188", "Pair0n190"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group25"]
+
+[[lean_lib]]
+name = "Group27"
+roots = ["Pair0n192", "Pair0n194", "Pair0n196", "Pair0n198", "Pair0n2", "Pair0n20", "Pair0n200", "Pair0n202", "Pair0n204"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group26"]
+
+[[lean_lib]]
+name = "Group28"
+roots = ["Pair0n206", "Pair0n208", "Pair0n210", "Pair0n212", "Pair0n214", "Pair0n216", "Pair0n218", "Pair0n22", "Pair0n220"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group27"]
+
+[[lean_lib]]
+name = "Group29"
+roots = ["Pair0n222", "Pair0n224", "Pair0n226", "Pair0n228", "Pair0n230", "Pair0n24", "Pair0n26", "Pair0n28", "Pair0n30"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group28"]
+
+[[lean_lib]]
+name = "Group30"
+roots = ["Pair0n32", "Pair0n34", "Pair0n36", "Pair0n38", "Pair0n4", "Pair0n40", "Pair0n42", "Pair0n44", "Pair0n46"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group29"]
+
+[[lean_lib]]
+name = "Group31"
+roots = ["Pair0n48", "Pair0n50", "Pair0n52", "Pair0n54", "Pair0n56", "Pair0n58", "Pair0n6", "Pair0n60", "Pair0n62"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group30"]
+
+[[lean_lib]]
+name = "Group32"
+roots = ["Pair0n64", "Pair0n66", "Pair0n68", "Pair0n70", "Pair0n72", "Pair0n74", "Pair0n76", "Pair0n78", "Pair0n8"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group31"]
+
+[[lean_lib]]
+name = "Group33"
+roots = ["Pair0n80", "Pair0n82", "Pair0n84", "Pair0n86", "Pair0n88", "Pair0n90", "Pair0n92", "Pair0n94", "Pair0n96"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group32"]
+
+[[lean_lib]]
+name = "Group34"
+roots = ["Pair0n98", "Pair1n0", "Pair1n10", "Pair1n100", "Pair1n102", "Pair1n104", "Pair1n106", "Pair1n108", "Pair1n110"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group33"]
+
+[[lean_lib]]
+name = "Group35"
+roots = ["Pair1n112", "Pair1n114", "Pair1n116", "Pair1n118", "Pair1n12", "Pair1n120", "Pair1n122", "Pair1n124", "Pair1n126"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group34"]
+
+[[lean_lib]]
+name = "Group36"
+roots = ["Pair1n128", "Pair1n130", "Pair1n132", "Pair1n134", "Pair1n136", "Pair1n138", "Pair1n14", "Pair1n140", "Pair1n142"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group35"]
+
+[[lean_lib]]
+name = "Group37"
+roots = ["Pair1n144", "Pair1n146", "Pair1n148", "Pair1n150", "Pair1n152", "Pair1n154", "Pair1n156", "Pair1n158", "Pair1n16"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group36"]
+
+[[lean_lib]]
+name = "Group38"
+roots = ["Pair1n160", "Pair1n162", "Pair1n164", "Pair1n166", "Pair1n168", "Pair1n170", "Pair1n172", "Pair1n174", "Pair1n176"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group37"]
+
+[[lean_lib]]
+name = "Group39"
+roots = ["Pair1n178", "Pair1n18", "Pair1n180", "Pair1n182", "Pair1n184", "Pair1n186", "Pair1n188", "Pair1n190", "Pair1n192"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group38"]
+
+[[lean_lib]]
+name = "Group40"
+roots = ["Pair1n194", "Pair1n196", "Pair1n198", "Pair1n2", "Pair1n20", "Pair1n200", "Pair1n202", "Pair1n204", "Pair1n206"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group39"]
+
+[[lean_lib]]
+name = "Group41"
+roots = ["Pair1n208", "Pair1n210", "Pair1n212", "Pair1n214", "Pair1n216", "Pair1n218", "Pair1n22", "Pair1n220", "Pair1n222"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group40"]
+
+[[lean_lib]]
+name = "Group42"
+roots = ["Pair1n224", "Pair1n226", "Pair1n228", "Pair1n230", "Pair1n24", "Pair1n26", "Pair1n28", "Pair1n30", "Pair1n32"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group41"]
+
+[[lean_lib]]
+name = "Group43"
+roots = ["Pair1n34", "Pair1n36", "Pair1n38", "Pair1n4", "Pair1n40", "Pair1n42", "Pair1n44", "Pair1n46", "Pair1n48"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group42"]
+
+[[lean_lib]]
+name = "Group44"
+roots = ["Pair1n50", "Pair1n52", "Pair1n54", "Pair1n56", "Pair1n58", "Pair1n6", "Pair1n60", "Pair1n62", "Pair1n64"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group43"]
+
+[[lean_lib]]
+name = "Group45"
+roots = ["Pair1n66", "Pair1n68", "Pair1n70", "Pair1n72", "Pair1n74", "Pair1n76", "Pair1n78", "Pair1n8", "Pair1n80"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group44"]
+
+[[lean_lib]]
+name = "Group46"
+roots = ["Pair1n82", "Pair1n84", "Pair1n86", "Pair1n88", "Pair1n90", "Pair1n92", "Pair1n94", "Pair1n96", "Pair1n98"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group45"]
+
+[[lean_lib]]
+name = "Group47"
+roots = ["Pair2n0", "Pair2n10", "Pair2n100", "Pair2n102", "Pair2n104", "Pair2n106", "Pair2n108", "Pair2n110", "Pair2n112"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group46"]
+
+[[lean_lib]]
+name = "Group48"
+roots = ["Pair2n114", "Pair2n116", "Pair2n118", "Pair2n12", "Pair2n120", "Pair2n122", "Pair2n124", "Pair2n126", "Pair2n128"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group47"]
+
+[[lean_lib]]
+name = "Group49"
+roots = ["Pair2n130", "Pair2n132", "Pair2n134", "Pair2n136", "Pair2n138", "Pair2n14", "Pair2n140", "Pair2n142", "Pair2n144"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group48"]
+
+[[lean_lib]]
+name = "Group50"
+roots = ["Pair2n146", "Pair2n148", "Pair2n150", "Pair2n152", "Pair2n154", "Pair2n156", "Pair2n158", "Pair2n16", "Pair2n160"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group49"]
+
+[[lean_lib]]
+name = "Group51"
+roots = ["Pair2n162", "Pair2n164", "Pair2n166", "Pair2n168", "Pair2n170", "Pair2n172", "Pair2n174", "Pair2n176", "Pair2n178"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group50"]
+
+[[lean_lib]]
+name = "Group52"
+roots = ["Pair2n18", "Pair2n180", "Pair2n182", "Pair2n184", "Pair2n186", "Pair2n188", "Pair2n190", "Pair2n192", "Pair2n194"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group51"]
+
+[[lean_lib]]
+name = "Group53"
+roots = ["Pair2n196", "Pair2n198", "Pair2n2", "Pair2n20", "Pair2n200", "Pair2n202", "Pair2n204", "Pair2n206", "Pair2n208"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group52"]
+
+[[lean_lib]]
+name = "Group54"
+roots = ["Pair2n210", "Pair2n212", "Pair2n214", "Pair2n216", "Pair2n218", "Pair2n22", "Pair2n220", "Pair2n222", "Pair2n224"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group53"]
+
+[[lean_lib]]
+name = "Group55"
+roots = ["Pair2n226", "Pair2n228", "Pair2n230", "Pair2n24", "Pair2n26", "Pair2n28", "Pair2n30", "Pair2n32", "Pair2n34"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group54"]
+
+[[lean_lib]]
+name = "Group56"
+roots = ["Pair2n36", "Pair2n38", "Pair2n4", "Pair2n40", "Pair2n42", "Pair2n44", "Pair2n46", "Pair2n48", "Pair2n50"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group55"]
+
+[[lean_lib]]
+name = "Group57"
+roots = ["Pair2n52", "Pair2n54", "Pair2n56", "Pair2n58", "Pair2n6", "Pair2n60", "Pair2n62", "Pair2n64", "Pair2n66"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group56"]
+
+[[lean_lib]]
+name = "Group58"
+roots = ["Pair2n68", "Pair2n70", "Pair2n72", "Pair2n74", "Pair2n76", "Pair2n78", "Pair2n8", "Pair2n80", "Pair2n82"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group57"]
+
+[[lean_lib]]
+name = "Group59"
+roots = ["Pair2n84", "Pair2n86", "Pair2n88", "Pair2n90", "Pair2n92", "Pair2n94", "Pair2n96", "Pair2n98", "Pair3n0"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group58"]
+
+[[lean_lib]]
+name = "Group60"
+roots = ["Pair3n10", "Pair3n100", "Pair3n102", "Pair3n104", "Pair3n106", "Pair3n108", "Pair3n110", "Pair3n112", "Pair3n114"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group59"]
+
+[[lean_lib]]
+name = "Group61"
+roots = ["Pair3n116", "Pair3n118", "Pair3n12", "Pair3n120", "Pair3n122", "Pair3n124", "Pair3n126", "Pair3n128", "Pair3n130"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group60"]
+
+[[lean_lib]]
+name = "Group62"
+roots = ["Pair3n132", "Pair3n134", "Pair3n136", "Pair3n138", "Pair3n14", "Pair3n140", "Pair3n142", "Pair3n144", "Pair3n146"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group61"]
+
+[[lean_lib]]
+name = "Group63"
+roots = ["Pair3n148", "Pair3n150", "Pair3n152", "Pair3n154", "Pair3n156", "Pair3n158", "Pair3n16", "Pair3n160", "Pair3n162"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group62"]
+
+[[lean_lib]]
+name = "Group64"
+roots = ["Pair3n164", "Pair3n166", "Pair3n168", "Pair3n170", "Pair3n172", "Pair3n174", "Pair3n176", "Pair3n178", "Pair3n18"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group63"]
+
+[[lean_lib]]
+name = "Group65"
+roots = ["Pair3n180", "Pair3n182", "Pair3n184", "Pair3n186", "Pair3n188", "Pair3n190", "Pair3n192", "Pair3n194", "Pair3n196"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group64"]
+
+[[lean_lib]]
+name = "Group66"
+roots = ["Pair3n198", "Pair3n2", "Pair3n20", "Pair3n200", "Pair3n202", "Pair3n204", "Pair3n206", "Pair3n208", "Pair3n210"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group65"]
+
+[[lean_lib]]
+name = "Group67"
+roots = ["Pair3n212", "Pair3n214", "Pair3n216", "Pair3n218", "Pair3n22", "Pair3n220", "Pair3n222", "Pair3n224", "Pair3n226"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group66"]
+
+[[lean_lib]]
+name = "Group68"
+roots = ["Pair3n228", "Pair3n230", "Pair3n24", "Pair3n26", "Pair3n28", "Pair3n30", "Pair3n32", "Pair3n34", "Pair3n36"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group67"]
+
+[[lean_lib]]
+name = "Group69"
+roots = ["Pair3n38", "Pair3n4", "Pair3n40", "Pair3n42", "Pair3n44", "Pair3n46", "Pair3n48", "Pair3n50", "Pair3n52"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group68"]
+
+[[lean_lib]]
+name = "Group70"
+roots = ["Pair3n54", "Pair3n56", "Pair3n58", "Pair3n6", "Pair3n60", "Pair3n62", "Pair3n64", "Pair3n66", "Pair3n68"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group69"]
+
+[[lean_lib]]
+name = "Group71"
+roots = ["Pair3n70", "Pair3n72", "Pair3n74", "Pair3n76", "Pair3n78", "Pair3n8", "Pair3n80", "Pair3n82", "Pair3n84"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group70"]
+
+[[lean_lib]]
+name = "Group72"
+roots = ["Pair3n86", "Pair3n88", "Pair3n90", "Pair3n92", "Pair3n94", "Pair3n96", "Pair3n98", "Pair4n0", "Pair4n10"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group71"]
+
+[[lean_lib]]
+name = "Group73"
+roots = ["Pair4n100", "Pair4n102", "Pair4n104", "Pair4n106", "Pair4n108", "Pair4n110", "Pair4n112", "Pair4n114", "Pair4n116"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group72"]
+
+[[lean_lib]]
+name = "Group74"
+roots = ["Pair4n118", "Pair4n12", "Pair4n120", "Pair4n122", "Pair4n124", "Pair4n126", "Pair4n128", "Pair4n130", "Pair4n132"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group73"]
+
+[[lean_lib]]
+name = "Group75"
+roots = ["Pair4n134", "Pair4n136", "Pair4n138", "Pair4n14", "Pair4n140", "Pair4n142", "Pair4n144", "Pair4n146", "Pair4n148"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group74"]
+
+[[lean_lib]]
+name = "Group76"
+roots = ["Pair4n150", "Pair4n152", "Pair4n154", "Pair4n156", "Pair4n158", "Pair4n16", "Pair4n160", "Pair4n162", "Pair4n164"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group75"]
+
+[[lean_lib]]
+name = "Group77"
+roots = ["Pair4n166", "Pair4n168", "Pair4n170", "Pair4n172", "Pair4n174", "Pair4n176", "Pair4n178", "Pair4n18", "Pair4n180"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group76"]
+
+[[lean_lib]]
+name = "Group78"
+roots = ["Pair4n182", "Pair4n184", "Pair4n186", "Pair4n188", "Pair4n190", "Pair4n192", "Pair4n194", "Pair4n196", "Pair4n198"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group77"]
+
+[[lean_lib]]
+name = "Group79"
+roots = ["Pair4n2", "Pair4n20", "Pair4n200", "Pair4n202", "Pair4n204", "Pair4n206", "Pair4n208", "Pair4n210", "Pair4n212"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group78"]
+
+[[lean_lib]]
+name = "Group80"
+roots = ["Pair4n214", "Pair4n216", "Pair4n218", "Pair4n22", "Pair4n220", "Pair4n222", "Pair4n224", "Pair4n226", "Pair4n228"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group79"]
+
+[[lean_lib]]
+name = "Group81"
+roots = ["Pair4n230", "Pair4n24", "Pair4n26", "Pair4n28", "Pair4n30", "Pair4n32", "Pair4n34", "Pair4n36", "Pair4n38"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group80"]
+
+[[lean_lib]]
+name = "Group82"
+roots = ["Pair4n4", "Pair4n40", "Pair4n42", "Pair4n44", "Pair4n46", "Pair4n48", "Pair4n50", "Pair4n52", "Pair4n54"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group81"]
+
+[[lean_lib]]
+name = "Group83"
+roots = ["Pair4n56", "Pair4n58", "Pair4n6", "Pair4n60", "Pair4n62", "Pair4n64", "Pair4n66", "Pair4n68", "Pair4n70"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group82"]
+
+[[lean_lib]]
+name = "Group84"
+roots = ["Pair4n72", "Pair4n74", "Pair4n76", "Pair4n78", "Pair4n8", "Pair4n80", "Pair4n82", "Pair4n84", "Pair4n86"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group83"]
+
+[[lean_lib]]
+name = "Group85"
+roots = ["Pair4n88", "Pair4n90", "Pair4n92", "Pair4n94", "Pair4n96", "Pair4n98", "Pair5n0", "Pair5n10", "Pair5n100"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group84"]
+
+[[lean_lib]]
+name = "Group86"
+roots = ["Pair5n102", "Pair5n104", "Pair5n106", "Pair5n108", "Pair5n110", "Pair5n112", "Pair5n114", "Pair5n116", "Pair5n118"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group85"]
+
+[[lean_lib]]
+name = "Group87"
+roots = ["Pair5n12", "Pair5n120", "Pair5n122", "Pair5n124", "Pair5n126", "Pair5n128", "Pair5n130", "Pair5n132", "Pair5n134"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group86"]
+
+[[lean_lib]]
+name = "Group88"
+roots = ["Pair5n136", "Pair5n138", "Pair5n14", "Pair5n140", "Pair5n142", "Pair5n144", "Pair5n146", "Pair5n148", "Pair5n150"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group87"]
+
+[[lean_lib]]
+name = "Group89"
+roots = ["Pair5n152", "Pair5n154", "Pair5n156", "Pair5n158", "Pair5n16", "Pair5n160", "Pair5n162", "Pair5n164", "Pair5n166"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group88"]
+
+[[lean_lib]]
+name = "Group90"
+roots = ["Pair5n168", "Pair5n170", "Pair5n172", "Pair5n174", "Pair5n176", "Pair5n178", "Pair5n18", "Pair5n180", "Pair5n182"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group89"]
+
+[[lean_lib]]
+name = "Group91"
+roots = ["Pair5n184", "Pair5n186", "Pair5n188", "Pair5n190", "Pair5n192", "Pair5n194", "Pair5n196", "Pair5n198", "Pair5n2"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group90"]
+
+[[lean_lib]]
+name = "Group92"
+roots = ["Pair5n20", "Pair5n200", "Pair5n202", "Pair5n204", "Pair5n206", "Pair5n208", "Pair5n210", "Pair5n212", "Pair5n214"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group91"]
+
+[[lean_lib]]
+name = "Group93"
+roots = ["Pair5n216", "Pair5n218", "Pair5n22", "Pair5n220", "Pair5n222", "Pair5n224", "Pair5n226", "Pair5n228", "Pair5n230"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group92"]
+
+[[lean_lib]]
+name = "Group94"
+roots = ["Pair5n24", "Pair5n26", "Pair5n28", "Pair5n30", "Pair5n32", "Pair5n34", "Pair5n36", "Pair5n38", "Pair5n4"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group93"]
+
+[[lean_lib]]
+name = "Group95"
+roots = ["Pair5n40", "Pair5n42", "Pair5n44", "Pair5n46", "Pair5n48", "Pair5n50", "Pair5n52", "Pair5n54", "Pair5n56"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group94"]
+
+[[lean_lib]]
+name = "Group96"
+roots = ["Pair5n58", "Pair5n6", "Pair5n60", "Pair5n62", "Pair5n64", "Pair5n66", "Pair5n68", "Pair5n70", "Pair5n72"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group95"]
+
+[[lean_lib]]
+name = "Group97"
+roots = ["Pair5n74", "Pair5n76", "Pair5n78", "Pair5n8", "Pair5n80", "Pair5n82", "Pair5n84", "Pair5n86", "Pair5n88"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group96"]
+
+[[lean_lib]]
+name = "Group98"
+roots = ["Pair5n90", "Pair5n92", "Pair5n94", "Pair5n96", "Pair5n98", "Signals"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group97"]
+
+[[lean_lib]]
+name = "Group99"
+roots = ["LineVerify0", "LineVerify1008", "LineVerify10080", "LineVerify11088", "LineVerify12096", "LineVerify13104", "LineVerify14112", "LineVerify15120", "LineVerify2016"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group98"]
+
+[[lean_lib]]
+name = "Group100"
+roots = ["LineVerify3024", "LineVerify4032", "LineVerify5040", "LineVerify6048", "LineVerify7056", "LineVerify8064", "LineVerify9072", "Rounding", "Shifted"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group99"]
+
+[[lean_lib]]
+name = "Group101"
+roots = ["VerifiedSignals"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group100"]
+
+[[lean_lib]]
+name = "Group102"
+roots = ["BlockSum", "Bound", "LineVerify", "Plane", "RealCover"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group101"]
+
+[[lean_lib]]
+name = "Group103"
+roots = ["BlockData", "Engine", "Fee", "Transpose"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group102"]
+
+[[lean_lib]]
+name = "Group104"
+roots = ["Fast", "Incidence", "Outer", "Walsh"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group103"]
+
+[[lean_lib]]
+name = "Group105"
+roots = ["CheckedInc0", "CheckedInc101604", "CheckedInc107581", "CheckedInc113558", "CheckedInc11953", "CheckedInc119535", "CheckedInc125511", "CheckedInc131488", "CheckedInc137465"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group104"]
+
+[[lean_lib]]
+name = "Group106"
+roots = ["CheckedInc143442", "CheckedInc149418", "CheckedInc155395", "CheckedInc161372", "CheckedInc167349", "CheckedInc173326", "CheckedInc17930", "CheckedInc179303", "CheckedInc185280"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group105"]
+
+[[lean_lib]]
+name = "Group107"
+roots = ["CheckedInc191257", "CheckedInc197233", "CheckedInc203210", "CheckedInc209187", "CheckedInc215164", "CheckedInc221140", "CheckedInc227117", "CheckedInc233094", "CheckedInc23907"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group106"]
+
+[[lean_lib]]
+name = "Group108"
+roots = ["CheckedInc239071", "CheckedInc245047", "CheckedInc251024", "CheckedInc257001", "CheckedInc262978", "CheckedInc268955", "CheckedInc274932", "CheckedInc280909", "CheckedInc286886"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group107"]
+
+[[lean_lib]]
+name = "Group109"
+roots = ["CheckedInc292862", "CheckedInc29883", "CheckedInc298839", "CheckedInc304816", "CheckedInc310793", "CheckedInc316769", "CheckedInc322746", "CheckedInc328723", "CheckedInc334700"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group108"]
+
+[[lean_lib]]
+name = "Group110"
+roots = ["CheckedInc340676", "CheckedInc346653", "CheckedInc352630", "CheckedInc35860", "CheckedInc358607", "CheckedInc364584", "CheckedInc370561", "CheckedInc376538", "CheckedInc41837"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group109"]
+
+[[lean_lib]]
+name = "Group111"
+roots = ["CheckedInc47814", "CheckedInc53790", "CheckedInc5976", "CheckedInc59767", "CheckedInc65744", "CheckedInc71721", "CheckedInc77697", "CheckedInc83674", "CheckedInc89651"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group110"]
+
+[[lean_lib]]
+name = "Group112"
+roots = ["CheckedInc95628", "CountProof", "Rect", "Sheet", "Slab", "Transfer"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group111"]
+
+[[lean_lib]]
+name = "Group113"
+roots = ["CheckedInc", "Generator", "Routing", "Triangular"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group112"]
+
+[[lean_lib]]
+name = "Group114"
+roots = ["GenChecked0", "GenChecked1323", "GenChecked1764", "GenChecked2205", "GenChecked2646", "GenChecked3087", "GenChecked441", "GenChecked882", "Mixed"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group113"]
+
+[[lean_lib]]
+name = "Group115"
+roots = ["Positive0", "Positive1", "Positive10", "Positive11", "Positive12", "Positive13", "Positive14", "Positive15", "Positive16"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group114"]
+
+[[lean_lib]]
+name = "Group116"
+roots = ["Positive17", "Positive18", "Positive19", "Positive2", "Positive20", "Positive21", "Positive22", "Positive23", "Positive24"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group115"]
+
+[[lean_lib]]
+name = "Group117"
+roots = ["Positive25", "Positive26", "Positive27", "Positive28", "Positive29", "Positive3", "Positive30", "Positive31", "Positive32"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group116"]
+
+[[lean_lib]]
+name = "Group118"
+roots = ["Positive33", "Positive34", "Positive35", "Positive36", "Positive37", "Positive38", "Positive39", "Positive4", "Positive40"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group117"]
+
+[[lean_lib]]
+name = "Group119"
+roots = ["Positive41", "Positive42", "Positive43", "Positive44", "Positive45", "Positive46", "Positive47", "Positive5", "Positive6"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group118"]
+
+[[lean_lib]]
+name = "Group120"
+roots = ["Positive7", "Positive8", "Positive9", "SlabProof", "Transform"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group119"]
+
+[[lean_lib]]
+name = "Group121"
+roots = ["EachPos", "GenChecked", "LocalLink", "PermChecked0", "PermChecked3584", "RowChecked0", "RowChecked10080", "RowChecked1120", "RowChecked11200"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group120"]
+
+[[lean_lib]]
+name = "Group122"
+roots = ["RowChecked12320", "RowChecked13440", "RowChecked14560", "RowChecked15680", "RowChecked16800", "RowChecked17920", "RowChecked19040", "RowChecked20160", "RowChecked21280"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group121"]
+
+[[lean_lib]]
+name = "Group123"
+roots = ["RowChecked2240", "RowChecked22400", "RowChecked23520", "RowChecked24640", "RowChecked25760", "RowChecked26880", "RowChecked28000", "RowChecked29120", "RowChecked30240"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group122"]
+
+[[lean_lib]]
+name = "Group124"
+roots = ["RowChecked31360", "RowChecked32480", "RowChecked3360", "RowChecked33600", "RowChecked34720", "RowChecked4480", "RowChecked5600", "RowChecked6720", "RowChecked7840"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group123"]
+
+[[lean_lib]]
+name = "Group125"
+roots = ["RowChecked8960", "Slices"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group124"]
+
+[[lean_lib]]
+name = "Group126"
+roots = ["GenProof", "LocalRaw", "PermChecked", "RowChecked", "Terminal0"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group125"]
+
+[[lean_lib]]
+name = "Group127"
+roots = ["Terminal1056", "Terminal1152", "Terminal1248"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group126"]
+
+[[lean_lib]]
+name = "Group128"
+roots = ["Terminal1344", "Terminal1440", "Terminal1536"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group127"]
+
+[[lean_lib]]
+name = "Group129"
+roots = ["Terminal1632", "Terminal1728", "Terminal1824"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group128"]
+
+[[lean_lib]]
+name = "Group130"
+roots = ["Terminal192", "Terminal1920", "Terminal2016"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group129"]
+
+[[lean_lib]]
+name = "Group131"
+roots = ["Terminal2112", "Terminal2208", "Terminal2304"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group130"]
+
+[[lean_lib]]
+name = "Group132"
+roots = ["Terminal2400", "Terminal2496", "Terminal2592"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group131"]
+
+[[lean_lib]]
+name = "Group133"
+roots = ["Terminal2688", "Terminal2784", "Terminal288"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group132"]
+
+[[lean_lib]]
+name = "Group134"
+roots = ["Terminal2880", "Terminal2976", "Terminal3072"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group133"]
+
+[[lean_lib]]
+name = "Group135"
+roots = ["Terminal3168", "Terminal3264", "Terminal3360"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group134"]
+
+[[lean_lib]]
+name = "Group136"
+roots = ["Terminal3456", "Terminal3552", "Terminal3648"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group135"]
+
+[[lean_lib]]
+name = "Group137"
+roots = ["Terminal3744", "Terminal384", "Terminal3840"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group136"]
+
+[[lean_lib]]
+name = "Group138"
+roots = ["Terminal3936", "Terminal4032", "Terminal4128"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group137"]
+
+[[lean_lib]]
+name = "Group139"
+roots = ["Terminal4224", "Terminal4320", "Terminal4416"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group138"]
+
+[[lean_lib]]
+name = "Group140"
+roots = ["Terminal4512", "Terminal4608", "Terminal4704"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group139"]
+
+[[lean_lib]]
+name = "Group141"
+roots = ["Terminal480", "Terminal4800", "Terminal4896"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group140"]
+
+[[lean_lib]]
+name = "Group142"
+roots = ["Terminal4992", "Terminal5088", "Terminal5184"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group141"]
+
+[[lean_lib]]
+name = "Group143"
+roots = ["Terminal5280", "Terminal5376", "Terminal5472"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group142"]
+
+[[lean_lib]]
+name = "Group144"
+roots = ["Terminal5568", "Terminal5664", "Terminal576"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group143"]
+
+[[lean_lib]]
+name = "Group145"
+roots = ["Terminal5760", "Terminal5856", "Terminal5952"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group144"]
+
+[[lean_lib]]
+name = "Group146"
+roots = ["Terminal6048", "Terminal6144", "Terminal6240"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group145"]
+
+[[lean_lib]]
+name = "Group147"
+roots = ["Terminal6336", "Terminal6432", "Terminal6528"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group146"]
+
+[[lean_lib]]
+name = "Group148"
+roots = ["Terminal6624", "Terminal672", "Terminal6720"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group147"]
+
+[[lean_lib]]
+name = "Group149"
+roots = ["Terminal6816", "Terminal6912", "Terminal7008"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group148"]
+
+[[lean_lib]]
+name = "Group150"
+roots = ["Terminal7104", "Terminal7200", "Terminal7296"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group149"]
+
+[[lean_lib]]
+name = "Group151"
+roots = ["Terminal7392", "Terminal7488", "Terminal768"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group150"]
+
+[[lean_lib]]
+name = "Group152"
+roots = ["Terminal864", "Terminal96", "Terminal960"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group151"]
+
+[[lean_lib]]
+name = "Group153"
+roots = ["TerminalCore"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group152"]
+
+[[lean_lib]]
+name = "Group154"
+roots = ["Orbit", "PackLocal", "TerminalRows"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group153"]
+
+[[lean_lib]]
+name = "Group155"
+roots = ["Algebra"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group154"]
+
+[[lean_lib]]
+name = "Group156"
+roots = ["Pullback"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group155"]
+
+[[lean_lib]]
+name = "Group157"
+roots = ["Basis"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group156"]
+
+[[lean_lib]]
+name = "Group158"
+roots = ["BVerified0", "BVerified11760", "BVerified14112", "BVerified16464", "BVerified18816", "BVerified21168", "BVerified2352", "BVerified23520", "BVerified25872"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group157"]
+
+[[lean_lib]]
+name = "Group159"
+roots = ["BVerified28224", "BVerified30576", "BVerified32928", "BVerified35280", "BVerified37632", "BVerified39984", "BVerified42336", "BVerified44688", "BVerified4704"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group158"]
+
+[[lean_lib]]
+name = "Group160"
+roots = ["BVerified47040", "BVerified49392", "BVerified51744", "BVerified54096", "BVerified56448", "BVerified58800", "BVerified61152", "BVerified63504", "BVerified65856"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group159"]
+
+[[lean_lib]]
+name = "Group161"
+roots = ["BVerified68208", "BVerified7056", "BVerified70560", "BVerified72912", "BVerified9408", "IndexVerified0", "IndexVerified10584", "IndexVerified3528", "IndexVerified7056"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group160"]
+
+[[lean_lib]]
+name = "Group162"
+roots = ["OrthVerified0", "OrthVerified14112", "OrthVerified18816", "OrthVerified23520", "OrthVerified28224", "OrthVerified32928", "OrthVerified37632", "OrthVerified42336", "OrthVerified4704"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group161"]
+
+[[lean_lib]]
+name = "Group163"
+roots = ["OrthVerified47040", "OrthVerified51744", "OrthVerified56448", "OrthVerified61152", "OrthVerified65856", "OrthVerified70560", "OrthVerified9408", "UVerified0", "XWord"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group162"]
+
+[[lean_lib]]
+name = "Group164"
+roots = ["BVerified", "IndexVerified", "OrthVerified", "UVerified", "VVerified0", "VVerified14112", "VVerified18816", "VVerified23520", "VVerified28224"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group163"]
+
+[[lean_lib]]
+name = "Group165"
+roots = ["VVerified32928", "VVerified37632", "VVerified42336", "VVerified4704", "VVerified47040", "VVerified51744", "VVerified56448", "VVerified61152", "VVerified65856"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group164"]
+
+[[lean_lib]]
+name = "Group166"
+roots = ["VVerified70560", "VVerified9408"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group165"]
+
+[[lean_lib]]
+name = "Group167"
+roots = ["BasisProof", "ConcreteBlocks", "VVerified"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group166"]
+
+[[lean_lib]]
+name = "Group168"
+roots = ["Window", "XProof"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group167"]
+
+[[lean_lib]]
+name = "Group169"
+roots = ["CutChecked0", "CutChecked105840", "CutChecked14112", "CutChecked21168", "CutChecked28224", "CutChecked35280", "CutChecked42336", "CutChecked49392", "CutChecked56448"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group168"]
+
+[[lean_lib]]
+name = "Group170"
+roots = ["CutChecked63504", "CutChecked7056", "CutChecked70560", "CutChecked77616", "CutChecked84672", "CutChecked91728", "CutChecked98784", "Features", "Network"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group169"]
+
+[[lean_lib]]
+name = "Group171"
+roots = ["RankChecked0", "RankChecked10584", "RankChecked15876", "RankChecked5292", "TailChecked0", "TailChecked1008", "TailChecked10080", "TailChecked11088", "TailChecked12096"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group170"]
+
+[[lean_lib]]
+name = "Group172"
+roots = ["TailChecked13104", "TailChecked14112", "TailChecked15120", "TailChecked2016", "TailChecked3024", "TailChecked4032", "TailChecked5040", "TailChecked6048", "TailChecked7056"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group171"]
+
+[[lean_lib]]
+name = "Group173"
+roots = ["TailChecked8064", "TailChecked9072"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group172"]
+
+[[lean_lib]]
+name = "Group174"
+roots = ["CutChecked", "FastLink", "Feature0n0", "Feature0n105", "Feature0n140", "Feature0n175", "Feature0n210", "Feature0n245", "Feature0n280"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group173"]
+
+[[lean_lib]]
+name = "Group175"
+roots = ["Feature0n315", "Feature0n35", "Feature0n350", "Feature0n385", "Feature0n420", "Feature0n455", "Feature0n490", "Feature0n525", "Feature0n70"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group174"]
+
+[[lean_lib]]
+name = "Group176"
+roots = ["Feature1n0", "Feature1n105", "Feature1n140", "Feature1n175", "Feature1n210", "Feature1n245", "Feature1n280", "Feature1n315", "Feature1n35"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group175"]
+
+[[lean_lib]]
+name = "Group177"
+roots = ["Feature1n350", "Feature1n385", "Feature1n420", "Feature1n455", "Feature1n490", "Feature1n525", "Feature1n70", "Feature2n0", "Feature2n105"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group176"]
+
+[[lean_lib]]
+name = "Group178"
+roots = ["Feature2n140", "Feature2n175", "Feature2n210", "Feature2n245", "Feature2n280", "Feature2n315", "Feature2n35", "Feature2n350", "Feature2n385"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group177"]
+
+[[lean_lib]]
+name = "Group179"
+roots = ["Feature2n420", "Feature2n455", "Feature2n490", "Feature2n525", "Feature2n70", "Feature3n0", "Feature3n105", "Feature3n140", "Feature3n175"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group178"]
+
+[[lean_lib]]
+name = "Group180"
+roots = ["Feature3n210", "Feature3n245", "Feature3n280", "Feature3n315", "Feature3n35", "Feature3n350", "Feature3n385", "Feature3n420", "Feature3n455"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group179"]
+
+[[lean_lib]]
+name = "Group181"
+roots = ["Feature3n490", "Feature3n525", "Feature3n70", "Feature4n0", "Feature4n105", "Feature4n140", "Feature4n175", "Feature4n210", "Feature4n245"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group180"]
+
+[[lean_lib]]
+name = "Group182"
+roots = ["Feature4n280", "Feature4n315", "Feature4n35", "Feature4n350", "Feature4n385", "Feature4n420", "Feature4n455", "Feature4n490", "Feature4n525"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group181"]
+
+[[lean_lib]]
+name = "Group183"
+roots = ["Feature4n70", "Feature5n0", "Feature5n105", "Feature5n140", "Feature5n175", "Feature5n210", "Feature5n245", "Feature5n280", "Feature5n315"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group182"]
+
+[[lean_lib]]
+name = "Group184"
+roots = ["Feature5n35", "Feature5n350", "Feature5n385", "Feature5n420", "Feature5n455", "Feature5n490", "Feature5n525", "Feature5n70", "RankChecked"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group183"]
+
+[[lean_lib]]
+name = "Group185"
+roots = ["TailChecked", "WAll0", "WAll3584", "WOwn0", "WOwn3778", "WPhase0", "WPhase12288", "WPhase15360", "WPhase18432"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group184"]
+
+[[lean_lib]]
+name = "Group186"
+roots = ["WPhase21504", "WPhase24576", "WPhase27648", "WPhase3072", "WPhase30720", "WPhase33792", "WPhase36864", "WPhase39936", "WPhase43008"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group185"]
+
+[[lean_lib]]
+name = "Group187"
+roots = ["WPhase46080", "WPhase6144", "WPhase9216", "WRoute0", "WRoute1180", "WRoute1416", "WRoute1652", "WRoute1889", "WRoute2125"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group186"]
+
+[[lean_lib]]
+name = "Group188"
+roots = ["WRoute236", "WRoute2361", "WRoute2597", "WRoute2833", "WRoute3069", "WRoute3305", "WRoute3541", "WRoute3778", "WRoute4014"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group187"]
+
+[[lean_lib]]
+name = "Group189"
+roots = ["WRoute4250", "WRoute4486", "WRoute472", "WRoute4722", "WRoute4958", "WRoute5194", "WRoute5430", "WRoute5667", "WRoute5903"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group188"]
+
+[[lean_lib]]
+name = "Group190"
+roots = ["WRoute6139", "WRoute6375", "WRoute6612", "WRoute6848", "WRoute708", "WRoute7084", "WRoute7320", "WRoute944", "Wave"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group189"]
+
+[[lean_lib]]
+name = "Group191"
+roots = ["CharCheck0", "CharCheck2048", "FastUnit", "FeatureAll0", "FeatureAll1", "FeatureAll2", "FeatureAll3", "FeatureAll4", "FeatureAll5"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group190"]
+
+[[lean_lib]]
+name = "Group192"
+roots = ["Spectrum", "TailWave0", "VerifyM", "WAll", "WOwn", "WPhase", "WRoute", "WaveCheck0", "WaveCheck10192"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group191"]
+
+[[lean_lib]]
+name = "Group193"
+roots = ["WaveCheck10388", "WaveCheck10584", "WaveCheck10780", "WaveCheck10976", "WaveCheck11172", "WaveCheck11368", "WaveCheck11564", "WaveCheck1176", "WaveCheck11760"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group192"]
+
+[[lean_lib]]
+name = "Group194"
+roots = ["WaveCheck11956", "WaveCheck12152", "WaveCheck12348", "WaveCheck1372", "WaveCheck1568", "WaveCheck1764", "WaveCheck196", "WaveCheck1960", "WaveCheck2156"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group193"]
+
+[[lean_lib]]
+name = "Group195"
+roots = ["WaveCheck2352", "WaveCheck2548", "WaveCheck2744", "WaveCheck2940", "WaveCheck3136", "WaveCheck3332", "WaveCheck3528", "WaveCheck3724", "WaveCheck392"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group194"]
+
+[[lean_lib]]
+name = "Group196"
+roots = ["WaveCheck3920", "WaveCheck4116", "WaveCheck4312", "WaveCheck4508", "WaveCheck4704", "WaveCheck4900", "WaveCheck5096", "WaveCheck5292", "WaveCheck5488"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group195"]
+
+[[lean_lib]]
+name = "Group197"
+roots = ["WaveCheck5684", "WaveCheck588", "WaveCheck5880", "WaveCheck6076", "WaveCheck6272", "WaveCheck6468", "WaveCheck6664", "WaveCheck6860", "WaveCheck7056"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group196"]
+
+[[lean_lib]]
+name = "Group198"
+roots = ["WaveCheck7252", "WaveCheck7448", "WaveCheck7644", "WaveCheck784", "WaveCheck7840", "WaveCheck8036", "WaveCheck8232", "WaveCheck8428", "WaveCheck8624"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group197"]
+
+[[lean_lib]]
+name = "Group199"
+roots = ["WaveCheck8820", "WaveCheck9016", "WaveCheck9212", "WaveCheck9408", "WaveCheck9604", "WaveCheck980", "WaveCheck9800", "WaveCheck9996", "WaveForm"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group198"]
+
+[[lean_lib]]
+name = "Group200"
+roots = ["WindowProof"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group199"]
+
+[[lean_lib]]
+name = "Group201"
+roots = ["CharCheck", "PairAll0", "PairAll1", "PairAll2", "PairAll3", "PairAll4", "PairAll5", "PlaneTerms", "RawBound"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group200"]
+
+[[lean_lib]]
+name = "Group202"
+roots = ["Stack", "TailWave", "WaveCheck", "WireD"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group201"]
+
+[[lean_lib]]
+name = "Group203"
+roots = ["LiftM", "LinkRows0", "LinkRows1056", "LinkRows1152", "LinkRows1248"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group202"]
+
+[[lean_lib]]
+name = "Group204"
+roots = ["LinkRows1344", "LinkRows1440", "LinkRows1536", "LinkRows1632"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group203"]
+
+[[lean_lib]]
+name = "Group205"
+roots = ["LinkRows1728", "LinkRows1824", "LinkRows192", "LinkRows1920"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group204"]
+
+[[lean_lib]]
+name = "Group206"
+roots = ["LinkRows2016", "LinkRows2112", "LinkRows2208", "LinkRows2304"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group205"]
+
+[[lean_lib]]
+name = "Group207"
+roots = ["LinkRows2400", "LinkRows2496", "LinkRows2592", "LinkRows2688"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group206"]
+
+[[lean_lib]]
+name = "Group208"
+roots = ["LinkRows2784", "LinkRows288", "LinkRows2880", "LinkRows2976"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group207"]
+
+[[lean_lib]]
+name = "Group209"
+roots = ["LinkRows3072", "LinkRows3168", "LinkRows3264", "LinkRows3360"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group208"]
+
+[[lean_lib]]
+name = "Group210"
+roots = ["LinkRows3456", "LinkRows3552", "LinkRows3648", "LinkRows3744"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group209"]
+
+[[lean_lib]]
+name = "Group211"
+roots = ["LinkRows384", "LinkRows3840", "LinkRows3936", "LinkRows4032"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group210"]
+
+[[lean_lib]]
+name = "Group212"
+roots = ["LinkRows4128", "LinkRows4224", "LinkRows4320", "LinkRows4416"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group211"]
+
+[[lean_lib]]
+name = "Group213"
+roots = ["LinkRows4512", "LinkRows4608", "LinkRows4704", "LinkRows480"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group212"]
+
+[[lean_lib]]
+name = "Group214"
+roots = ["LinkRows4800", "LinkRows4896", "LinkRows4992", "LinkRows5088"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group213"]
+
+[[lean_lib]]
+name = "Group215"
+roots = ["LinkRows5184", "LinkRows5280", "LinkRows5376", "LinkRows5472"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group214"]
+
+[[lean_lib]]
+name = "Group216"
+roots = ["LinkRows5568", "LinkRows5664", "LinkRows576", "LinkRows5760"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group215"]
+
+[[lean_lib]]
+name = "Group217"
+roots = ["LinkRows5856", "LinkRows5952", "LinkRows6048", "LinkRows6144"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group216"]
+
+[[lean_lib]]
+name = "Group218"
+roots = ["LinkRows6240", "LinkRows6336", "LinkRows6432", "LinkRows6528"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group217"]
+
+[[lean_lib]]
+name = "Group219"
+roots = ["LinkRows6624", "LinkRows672", "LinkRows6720", "LinkRows6816"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group218"]
+
+[[lean_lib]]
+name = "Group220"
+roots = ["LinkRows6912", "LinkRows7008", "LinkRows7104", "LinkRows7200"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group219"]
+
+[[lean_lib]]
+name = "Group221"
+roots = ["LinkRows7296", "LinkRows7392", "LinkRows7488", "LinkRows768"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group220"]
+
+[[lean_lib]]
+name = "Group222"
+roots = ["LinkRows864", "LinkRows96", "LinkRows960", "Planar", "ROuter0", "ROuter110"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group221"]
+
+[[lean_lib]]
+name = "Group223"
+roots = ["ROuter123", "ROuter13", "ROuter137", "ROuter151", "ROuter165", "ROuter178", "ROuter192", "ROuter206", "ROuter220"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group222"]
+
+[[lean_lib]]
+name = "Group224"
+roots = ["ROuter233", "ROuter247", "ROuter261", "ROuter27", "ROuter275", "ROuter288", "ROuter302", "ROuter316", "ROuter330"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group223"]
+
+[[lean_lib]]
+name = "Group225"
+roots = ["ROuter343", "ROuter357", "ROuter371", "ROuter385", "ROuter399", "ROuter41", "ROuter413", "ROuter427", "ROuter55"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group224"]
+
+[[lean_lib]]
+name = "Group226"
+roots = ["ROuter68", "ROuter82", "ROuter96"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group225"]
+
+[[lean_lib]]
+name = "Group227"
+roots = ["EndCheck", "EveryEntry", "ROuter"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group226"]
+
+[[lean_lib]]
+name = "Group228"
+roots = ["Correction"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group227"]
+
+[[lean_lib]]
+name = "Group229"
+roots = ["Agreement"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group228"]
+
+[[lean_lib]]
+name = "Group230"
+roots = ["ExactMode0", "ExactMode1", "ExactMode2", "ExactMode3", "ExactMode4", "ExactMode5"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group229"]
+
+[[lean_lib]]
+name = "Group231"
+roots = ["AllModes"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]
+needs = ["Group230"]
+
+[[lean_lib]]
+name = "Solution"
+needs = ["Group231"]
+moreLeanArgs = ["-j1", "-DElab.async=false", "-s", "65536"]

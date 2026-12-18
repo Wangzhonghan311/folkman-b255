@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: A 255-vertex edge Folkman graph for triangles
+  description: >-
+    The explicit graph on 255 vertices obtained by inserting matchings into
+    eight parts and deleting one vertex contains no four-clique. Every
+    two-coloring of its unordered edges contains a monochromatic triangle.
+    Hence the edge Folkman number F_e(3,3;4) is at most 255. The proof combines
+    local coloring inequalities with exact integer certificates, Walsh
+    transforms and verified positive-definiteness bounds.
+  authors:
+    - Zhonghan Wang
+  responsible_maintainers:
+    - Zhonghan Wang
+  license: Apache-2.0
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C55
+    - 05D10
+sources:
+  - title: A 255-vertex edge Folkman graph for triangles
+    authors:
+      - Zhonghan Wang
+    type: paper
+    location: https://github.com/Wangzhonghan311/folkman-b255/blob/75554aae903f760fec4514b2a8b5d1502d4ef59b/main.pdf
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      Main theorem and graph construction in release v1.1.0.
+      The source identifies Zhonghan Wang as project maintainer. Its graph
+      data, weights and integer certificates accompany the preprint.
+      The manuscript and original B255 data are licensed under CC BY 4.0.
+      README.md documents the transformation of these data. The Lean
+      project code is distributed under Apache-2.0.
+  - title: The edge Folkman number F_e(3,3;4) is at most 271
+    authors:
+      - S. Dhir
+    type: paper
+    id: doi:10.5281/zenodo.25112192
+    location: https://doi.org/10.5281/zenodo.25112192
+    relationship: background
+    note: Prior construction and weighted-triangle method discussed in the 255-vertex preprint.
+related_formalizations:
+  - id: https://doi.org/10.5281/zenodo.25112192
+    relationship: other
+    note: The source preprint describes the earlier 271-vertex result as Lean-verified. This project implements its own proof and certificate checks for the 255-vertex result.
+status:
+  scope: >-
+    The compared theorem establishes all three assertions in the main theorem.
+    The search procedure, the chronology of earlier bounds, and a claim of
+    optimality are outside its scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: GPT-6.3 Astra, Lean 4, Mathlib, Python and C++.
+  notes: >-
+    The maintainer requested the formalization of the existing preprint.
+    Codex developed the Lean proof, transformed the certificate data, wrote
+    tests and prepared the project. The preprint records AI assistance in
+    proof development, implementation and testing, and identifies Codex as
+    the drafter of the manuscript.
+review:
+  status: self-assessed
+  notes: >-
+    Local verification and data cross-checks are documented in README.md.
+    No claim of human proof review, peer review or registry acceptance is made.
