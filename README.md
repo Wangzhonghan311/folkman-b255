@@ -2,6 +2,12 @@
 
 **[Preprint (PDF)](main.pdf)** · [LaTeX](main.tex) · [Verification output](verification.txt) · [File checksums](SHA256SUMS)
 
+**Zhonghan Wang** · [Zenodo](https://doi.org/10.5281/zenodo.25440683) · [Lean 4 source](https://github.com/Wangzhonghan311/folkman-b255/tree/1b5b1280dff3440a681aac1423478b54e7ec4ce9)
+
+The Lean source is available for inspection. Palomar verification is pending.
+
+On 20 December 2026 the author attribution was clarified. The mathematical results, proofs and verification code are unchanged. [Original release](https://github.com/Wangzhonghan311/folkman-b255/releases/tag/v1.1.0).
+
 We construct a K4-free graph on 255 vertices for which every red-blue edge colouring contains a monochromatic triangle. This proves the upper bound F_e(3,3;4) <= 255. An integer certificate refutes all avoiding colourings without assuming symmetry.
 
 ## Reproduction
@@ -16,11 +22,11 @@ The checker reconstructs the graph and its CNF, checks clique exclusion and veri
 
 ## Contributors and terms
 
-Project maintainer: Zhonghan Wang. AI systems assisted with proof development, implementation and testing. Codex drafted the manuscript. This preprint has not been peer reviewed.
+Zhonghan Wang directed the investigation and checked the 255-vertex construction and the argument that the integer certificate rules out every avoiding colouring. He takes responsibility for the results. OpenAI Codex assisted with proof development, implementation and testing, and drafted the manuscript. This preprint has not been peer reviewed.
 
 The manuscript and original accompanying data are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source code is distributed under [Apache-2.0](LICENSE). Third-party materials retain their original licences.
 
-Release v1.1.0, 12 December 2026. To typeset the manuscript, compile main.tex twice with pdfLaTeX or use Tectonic.
+Release v1.1.1, 20 December 2026. To typeset the manuscript, compile main.tex twice with pdfLaTeX or use Tectonic.
 
 ## B255 verification supplement
 
